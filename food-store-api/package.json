@@ -1,0 +1,15 @@
+{
+  "name": "food-store-api",
+  "version": "1.0.0",
+  "description": "Neighborhood Food Store Network API with HTTP Methods & Status Codes",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "keywords": ["express", "rest", "api", "http"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

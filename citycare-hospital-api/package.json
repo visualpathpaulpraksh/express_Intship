@@ -1,0 +1,15 @@
+{
+  "name": "citycare-hospital-api",
+  "version": "1.0.0",
+  "description": "CityCare Hospital Discharge System with Middleware",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "keywords": ["express", "middleware", "hospital"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
