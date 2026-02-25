@@ -1,9 +1,27 @@
 const express = require('express');
 const { body, validationResult } = require('express-validator');
+const swaggerUi = require('swagger-ui-express');
+const swaggerJsdoc = require('swagger-jsdoc');
 
 const app = express();
 
 app.use(express.json());
+
+const swaggerOptions = {
+  definition: {
+    openapi: '3.0.0',
+    info: {
+      title: 'BrightFuture Admissions API',
+      version: '1.0.0',
+      description: 'University admissions system with request validation',
+    },
+    servers: [{ url: 'http://localhost:3000' }],
+  },
+  apis: ['./app.js'],
+};
+
+const swaggerSpec = swaggerJsdoc(swaggerOptions);
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 const applicationValidation = [
   body('name')
@@ -37,7 +55,62 @@ app.get('/', (req, res) => {
   res.send('Welcome to BrightFuture University Admissions System');
 });
 
-app.get('/apply', applicationValidation, (req, res) => {
+/**
+ * @swagger
+ * /apply:
+ *   post:
+ *     summary: Submit university application
+ *     tags: [Applications]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - name
+ *               - email
+ *               - birthdate
+ *               - grades
+ *               - essay
+ *               - recommendationLetter
+ *               - portfolioLink
+ *             properties:
+ *               name:
+ *                 type: string
+ *                 example: Sarah Johnson
+ *               email:
+ *                 type: string
+ *                 format: email
+ *                 example: sarah@example.com
+ *               birthdate:
+ *                 type: string
+ *                 format: date
+ *                 example: 2005-03-15
+ *               grades:
+ *                 type: array
+ *                 items:
+ *                   type: number
+ *                 example: [85, 90, 88, 92]
+ *               essay:
+ *                 type: string
+ *                 minLength: 100
+ *                 example: I am passionate about computer science...
+ *               recommendationLetter:
+ *                 type: string
+ *                 format: uri
+ *                 example: https://example.com/recommendation.pdf
+ *               portfolioLink:
+ *                 type: string
+ *                 format: uri
+ *                 example: https://github.com/sarahjohnson
+ *     responses:
+ *       200:
+ *         description: Application received
+ *       400:
+ *         description: Validation errors
+ */
+app.post('/apply', applicationValidation, (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
     return res.status(400).json({ errors: errors.array() });
